@@ -37,3 +37,9 @@ lib1.files = [
 ]
 
 ```
+
+## neovim
+
+### VSCode Snippet Language
+
+[https://code.visualstudio.com/docs/editing/userdefinedsnippets](https://code.visualstudio.com/docs/editing/userdefinedsnippets)
