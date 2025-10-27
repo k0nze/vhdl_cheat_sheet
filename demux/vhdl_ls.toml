@@ -1,0 +1,7 @@
+standard = "2008"
+
+[libraries]
+demux.files = [
+    'demux_1ton.vhd',
+    'demux_1ton_tb.vhd',
+]

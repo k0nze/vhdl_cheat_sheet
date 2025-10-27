@@ -26,12 +26,13 @@ architecture behavior of mux_nto1_tb is
     end component;
 
     -- test bench signals
-    signal sel_i : STD_LOGIC_VECTOR(INTEGER(ceil(log2(REAL(N))))-1 downto 0);
-    signal a_i : STD_LOGIC_VECTOR(DATA_WIDTH*N-1 downto 0);
-    signal x_o : STD_LOGIC_VECTOR(DATA_WIDTH-1 downto 0);
+    signal sel_i    :   STD_LOGIC_VECTOR(INTEGER(ceil(log2(REAL(N))))-1 downto 0);
+    signal a_i      :   STD_LOGIC_VECTOR(DATA_WIDTH*N-1 downto 0);
+    signal x_o      :   STD_LOGIC_VECTOR(DATA_WIDTH-1 downto 0);
 
 begin
 
+    -- module instantiation
     dut: mux_nto1
      generic map(
         DATA_WIDTH => DATA_WIDTH,
@@ -43,6 +44,7 @@ begin
         x_o => x_o
     );
 
+    -- test bench implementation
     process
         variable start_bit : NATURAL;
         variable a : STD_LOGIC_VECTOR(DATA_WIDTH*N-1 downto 0);
