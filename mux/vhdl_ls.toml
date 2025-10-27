@@ -3,5 +3,6 @@ standard = "2008"
 [libraries]
 mux.files = [
     'mux_2to1.vhd',
-    'mux_2to1_tb.vhd'
+    'mux_2to1_tb.vhd',
+    'mux_nto1.vhd',
 ]

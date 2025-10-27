@@ -1,33 +1,34 @@
-library ieee;
-use ieee.std_logic_1164.all;
-use ieee.numeric_std.all;
+library IEEE;
+use IEEE.std_logic_1164.all;
+use IEEE.numeric_std.all;
 use std.env;
 
-entity mux_2to1_tb is 
+entity mux_2to1_tb is
 end entity mux_2to1_tb;
 
 architecture behavior of mux_2to1_tb is
 
-    constant DATA_WIDTH : integer := 6;
+    -- constants
+    constant DATA_WIDTH : INTEGER := 6;
 
     -- module declaration
     component mux_2to1 is
         generic (
-            DATA_WIDTH : integer
+            DATA_WIDTH : INTEGER
         );
         port (
-            sel_i   :   in  std_logic;
-            a_i     :   in  std_logic_vector(DATA_WIDTH-1 downto 0);
-            b_i     :   in  std_logic_vector(DATA_WIDTH-1 downto 0);
-            x_o     :   out std_logic_vector(DATA_WIDTH-1 downto 0)
+            sel_i   :   in  STD_LOGIC;
+            a_i     :   in  STD_LOGIC_VECTOR(DATA_WIDTH-1 downto 0);
+            b_i     :   in  STD_LOGIC_VECTOR(DATA_WIDTH-1 downto 0);
+            x_o     :   out STD_LOGIC_VECTOR(DATA_WIDTH-1 downto 0)
         );
     end component;
 
     -- test bench signals
-    signal  sel_i   :   std_logic;
-    signal  a_i     :   std_logic_vector(DATA_WIDTH-1 downto 0);
-    signal  b_i     :   std_logic_vector(DATA_WIDTH-1 downto 0);
-    signal  x_o     :   std_logic_vector(DATA_WIDTH-1 downto 0);
+    signal  sel_i   :   STD_LOGIC;
+    signal  a_i     :   STD_LOGIC_VECTOR(DATA_WIDTH-1 downto 0);
+    signal  b_i     :   STD_LOGIC_VECTOR(DATA_WIDTH-1 downto 0);
+    signal  x_o     :   STD_LOGIC_VECTOR(DATA_WIDTH-1 downto 0);
 
 begin
     -- module instantiation
@@ -57,6 +58,6 @@ begin
         assert x_o = b_i;
 
         std.env.finish;
-    end process ;
+    end process;
 
 end architecture;

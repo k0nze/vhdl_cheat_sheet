@@ -1,14 +1,46 @@
 # VHDL Cheetsheet
 
-## Module boilerplate code
+## Module Boilerplate Code
 
 ```vhdl
+library ieee;
+use ieee.std_logic_1164.all;
 
+entity NAME is
+    generic (
+       DATA_WIDTH : integer := 4
+    );
+    port (
+    );
+end entity;
+
+architecture behavior of NAME is
+begin
+
+end;
 ```
 
-## Testbench boilerplate code
+## Testbench Boilerplate Code
 
 ```vhdl
+library IEEE;
+use IEEE.std_logic_1164.all;
+use IEEE.numeric_std.all;
+use std.env;
+
+entity NAME_tb is
+end entity NAME_tb;
+
+architecture behavior of NAME_tb is
+
+    -- constants
+
+    -- module declaration
+
+    -- test bench signals
+
+begin
+end architecture;
 
 ```
 
