@@ -1,0 +1,9 @@
+standard = "2008"
+
+[libraries]
+fifo.files = [
+    'fifo.vhd',
+    'fifo_tb.vhd'
+]
+
+

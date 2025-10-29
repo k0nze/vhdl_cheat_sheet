@@ -39,6 +39,8 @@ architecture behavior of NAME_tb is
 
     -- test bench signals
 
+    -- test bench implementation
+
 begin
 end architecture;
 

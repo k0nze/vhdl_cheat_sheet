@@ -1,13 +1,16 @@
+SRC=demux_1ton.vhd demux_1ton_tb.vhd
+TB=demux_1ton_tb
+
 all: work
 
 .PHONY: clean
 
-work: demux_1ton.vhd demux_1ton_tb.vhd
+work: $(SRC)
 	nvc -a $?
-	nvc -e demux_1ton_tb
+	nvc -e $(TB)
 
 sim: work
-	nvc -r demux_1ton_tb --wave=demux_1ton_tb.vcd
+	nvc -r $(TB) --wave=$(TB).vcd
 
 clean:
 	-rm -rf work

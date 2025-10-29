@@ -25,9 +25,9 @@ architecture behavior of demux_1ton_tb is
     end component;
 
     -- test bench signals
-    signal sel_i :  STD_LOGIC_VECTOR(INTEGER(ceil(log2(REAL(N))))-1 downto 0);
-    signal a_i  :   STD_LOGIC_VECTOR(DATA_WIDTH-1 downto 0);
-    signal x_o  :   STD_LOGIC_VECTOR(DATA_WIDTH*N-1 downto 0);
+    signal sel_i    :   STD_LOGIC_VECTOR(INTEGER(ceil(log2(REAL(N))))-1 downto 0);
+    signal a_i      :   STD_LOGIC_VECTOR(DATA_WIDTH-1 downto 0);
+    signal x_o      :   STD_LOGIC_VECTOR(DATA_WIDTH*N-1 downto 0);
 
 begin
     -- module instantiation
