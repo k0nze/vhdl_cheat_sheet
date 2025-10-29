@@ -21,9 +21,9 @@ entity fifo is
 end entity fifo;
 
 architecture behavior of fifo is
+    -- internal storage
     type mem_array is array(LENGTH-1 downto 0) of STD_LOGIC_VECTOR(DATA_WIDTH-1 downto 0);
     signal mem: mem_array;
-    signal test : STD_LOGIC;
 
 begin
     process(clk_i, rst_n_i)
@@ -43,8 +43,6 @@ begin
             data_o <= STD_LOGIC_VECTOR(TO_UNSIGNED(0, DATA_WIDTH));
             data_valid_o <= '0';
 
-            test <= '0';
-
             -- reset memory
             for addr in LENGTH-1 downto 0 loop
                 mem(addr) <= STD_LOGIC_VECTOR(TO_UNSIGNED(0, DATA_WIDTH));
@@ -52,16 +50,19 @@ begin
 
         -- fifo logic
         elsif rising_edge(clk_i) then
+
             -- ready equals "not full"
             ready := (head_ptr /= tail_ptr);
             data_valid := (tail_ptr /= -1);
 
+            -- set data_o to value at tail_ptr or 0 if fifo is empty
             if data_valid then
                 data_o <= mem(tail_ptr);
             else
                 data_o <= STD_LOGIC_VECTOR(TO_UNSIGNED(0, DATA_WIDTH));
             end if;
 
+            -- data is retrieved from the output and the fifo is not empty
             if data_valid and (ready_i = '1') then
                 if ((tail_ptr + 1) mod LENGTH) = head_ptr then
                     tail_ptr := -1;
@@ -70,7 +71,7 @@ begin
                 end if;
             end if;
 
-            -- new data is available and fifo has space
+            -- new data is available at the input and fifo has space
             if ready and (data_valid_i = '1')then
                 mem(head_ptr) <= data_i;
 
